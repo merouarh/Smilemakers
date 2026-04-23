@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile Makers – Clinique Dentaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C18F3E;
+  --gold-light: #D9A95A;
+  --gold-pale: #F2E4C8;
+  --white: #F8F7FC;
+  --dark: #010101;
+  --dark2: #0B0C2D;
+  --dark3: #0D0C37;
+  --text: #1A1A2E;
+  --text-light: #6B6B8A;
+  --mint: #3D5A8A;
+  --mint-light: #5A7BB5;
+  --border: rgba(193,143,62,0.22);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position:fixed;width:12px;height:12px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+  mix-blend-mode:multiply;
+}
+#cursor-ring {
+  position:fixed;width:40px;height:40px;
+  border:1px solid var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease,width 0.3s,height 0.3s,opacity 0.3s;
+  opacity:0.6;
+}
+body:hover #cursor{opacity:1;}
+
+/* FLOATING TEETH */
+.tooth-float {
+  position:fixed;pointer-events:none;z-index:0;
+  opacity:0.04;font-size:clamp(40px,6vw,100px);
+  animation:floatTooth linear infinite;
+  color:var(--gold);
+  filter:drop-shadow(0 0 20px var(--gold));
+}
+@keyframes floatTooth{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0;}
+  10%{opacity:0.05;}
+  90%{opacity:0.05;}
+  100%{transform:translateY(-20vh) rotate(720deg);opacity:0;}
+}
+
+/* ── NAVBAR ── */
+nav {
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+  backdrop-filter:blur(0px);
+}
+nav.scrolled {
+  background:rgba(11,12,45,0.97);
+  backdrop-filter:blur(20px);
+  padding:12px 40px;
+  box-shadow:0 2px 40px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+}
+.nav-logo img {
+  height:48px;width:auto;object-fit:contain;
+  filter:drop-shadow(0 0 8px rgba(201,168,76,0.4));
+}
+.nav-logo-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;
+  color:var(--gold-light);
+  letter-spacing:0.05em;
+  line-height:1;
+}
+.nav-logo-text span{
+  display:block;font-size:11px;font-weight:300;
+  font-family:'DM Sans',sans-serif;
+  color:rgba(201,168,76,0.6);letter-spacing:0.2em;text-transform:uppercase;
+}
+.nav-links {
+  display:flex;align-items:center;gap:32px;list-style:none;
+}
+.nav-links a {
+  font-size:13px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(253,250,245,0.75);text-decoration:none;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--gold-light);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta {
+  display:flex;gap:12px;align-items:center;
+}
+.btn-nav-call {
+  padding:8px 20px;border:1px solid var(--gold);
+  color:var(--gold);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;font-weight:500;
+}
+.btn-nav-call:hover{background:var(--gold);color:var(--dark);}
+.btn-nav-wa {
+  padding:8px 20px;background:var(--mint);
+  color:#fff;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;font-weight:500;
+  display:flex;align-items:center;gap:6px;
+}
+.btn-nav-wa:hover{background:var(--mint-light);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold-light);transition:all 0.3s;}
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh;
+  background:var(--dark2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:120px 40px 80px;
+}
+.hero-bg {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 50%, rgba(193,143,62,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(13,12,55,0.8) 0%, transparent 50%),
+    linear-gradient(160deg, #010101 0%, #0B0C2D 50%, #0D0C37 100%);
+}
+.hero-grid-lines {
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content {
+  position:relative;z-index:2;
+  max-width:700px;text-align:center;
+  animation:heroIn 1.2s ease both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:none;}}
+
+.hero-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);
+  padding:6px 18px;border-radius:40px;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:32px;
+  background:rgba(201,168,76,0.05);
+  animation:heroIn 1.2s 0.1s ease both;
+}
+.hero-badge::before{content:'●';font-size:6px;color:var(--mint);}
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,100px);
+  line-height:0.9;font-weight:300;
+  color:var(--white);margin-bottom:8px;
+  animation:heroIn 1.2s 0.2s ease both;
+}
+.hero-title em{
+  color:var(--gold-light);font-style:italic;display:block;
+}
+.hero-subtitle {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,3vw,28px);font-weight:300;font-style:italic;
+  color:rgba(253,250,245,0.5);margin-bottom:40px;
+  animation:heroIn 1.2s 0.35s ease both;
+}
+.hero-desc {
+  font-size:15px;line-height:1.8;color:rgba(253,250,245,0.6);
+  max-width:480px;margin:0 auto 48px;
+  animation:heroIn 1.2s 0.45s ease both;
+}
+.hero-btns {
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:heroIn 1.2s 0.55s ease both;
+}
+.btn-primary {
+  padding:16px 40px;background:var(--gold);
+  color:var(--dark);font-size:13px;letter-spacing:0.15em;
+  text-transform:uppercase;font-weight:600;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 40px rgba(201,168,76,0.3);
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 50px rgba(201,168,76,0.4);}
+.btn-secondary {
+  padding:16px 40px;border:1px solid rgba(74,139,127,0.6);
+  color:var(--mint-light);font-size:13px;letter-spacing:0.15em;
+  text-transform:uppercase;font-weight:500;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-secondary:hover{background:rgba(74,139,127,0.1);border-color:var(--mint);transform:translateY(-2px);}
+.hero-scroll {
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(201,168,76,0.4);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+}
+.scroll-line {
+  width:1px;height:50px;background:linear-gradient(to bottom, var(--gold), transparent);
+  animation:scrollPulse 2s infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3;height:30px;}50%{opacity:0.8;height:50px;}}
+
+/* ── SERVICES BAND ── */
+.services-band {
+  background:var(--dark2);
+  padding:20px 40px;overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.services-ticker {
+  display:flex;gap:60px;white-space:nowrap;
+  animation:ticker 20s linear infinite;
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(201,168,76,0.6);
+}
+.services-ticker span{display:flex;align-items:center;gap:24px;}
+.services-ticker span::after{content:'◆';color:var(--mint);font-size:8px;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION STYLES ── */
+section{position:relative;}
+.section-label {
+  font-size:10px;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';flex:none;width:30px;height:1px;background:var(--gold);}
+.section-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.05;
+  margin-bottom:24px;
+  color:var(--white);
+}
+
+/* ── ABOUT / CLINIC IMAGE ── */
+#about {
+  padding:120px 40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;max-width:1300px;margin:0 auto;
+  background:transparent;
+}
+/* About section wrapper */
+section:has(#about) {
+  background: linear-gradient(180deg, #0D0C37 0%, #0B0C2D 100%);
+}
+.about-img-wrap {
+  position:relative;
+}
+.about-img-frame {
+  position:absolute;top:-20px;left:-20px;
+  width:calc(100% - 40px);height:calc(100% - 40px);
+  border:1px solid var(--border);border-radius:2px;
+  z-index:0;
+}
+.about-img-frame2 {
+  position:absolute;bottom:-20px;right:-20px;
+  width:calc(100% - 40px);height:calc(100% - 40px);
+  border:1px solid rgba(74,139,127,0.2);border-radius:2px;
+  z-index:0;
+}
+.clinic-img {
+  width:100%;height:480px;object-fit:cover;border-radius:2px;
+  position:relative;z-index:1;display:block;
+  background:linear-gradient(135deg, var(--dark2) 0%, var(--dark3) 100%);
+}
+.clinic-img-placeholder {
+  width:100%;height:480px;border-radius:2px;
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg, var(--dark2) 0%, #1E1B14 100%);
+  border:1px solid var(--border);
+  flex-direction:column;gap:16px;color:rgba(201,168,76,0.3);
+  font-size:64px;
+}
+.clinic-img-placeholder p{
+  font-size:12px;letter-spacing:0.2em;color:rgba(201,168,76,0.4);
+  text-transform:uppercase;
+}
+.about-stats {
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;
+}
+.stat-item {
+  border-left:1px solid var(--border);padding-left:20px;
+}
+.stat-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:300;color:var(--gold);line-height:1;
+}
+.stat-label{font-size:11px;letter-spacing:0.1em;color:rgba(193,143,62,0.5);text-transform:uppercase;margin-top:4px;}
+
+.about-features {margin-top:32px;display:flex;flex-direction:column;gap:16px;}
+.feature-item {
+  display:flex;align-items:flex-start;gap:16px;
+  padding:20px;border:1px solid var(--border);border-radius:2px;
+  transition:all 0.3s;
+  background:rgba(193,143,62,0.03);
+}
+.feature-item:hover{border-color:var(--gold);background:rgba(193,143,62,0.07);transform:translateX(4px);}
+.feature-icon {
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(193,143,62,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex:none;
+  color:var(--gold);
+}
+.feature-title{font-size:14px;font-weight:600;color:rgba(248,247,252,0.9);margin-bottom:4px;}
+.feature-desc{font-size:13px;color:rgba(248,247,252,0.45);line-height:1.6;}
+
+/* ── SERVICES ── */
+#services {
+  padding:120px 40px;
+  background:var(--dark);
+}
+.services-inner{max-width:1300px;margin:0 auto;}
+.services-inner .section-label{color:var(--gold-light);}
+.services-inner .section-title{color:var(--white);}
+.services-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  margin-top:60px;
+}
+.service-card {
+  padding:48px 40px;
+  background:var(--dark2);
+  border:1px solid rgba(201,168,76,0.06);
+  position:relative;overflow:hidden;
+  transition:all 0.4s;
+  cursor:default;
+}
+.service-card::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.service-card:hover::before{transform:scaleX(1);}
+.service-card:hover{background:#1E1B14;transform:translateY(-4px);}
+.service-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;font-weight:300;
+  color:rgba(201,168,76,0.08);
+  line-height:1;margin-bottom:-20px;
+}
+.service-icon-big{font-size:36px;margin-bottom:20px;display:block;}
+.service-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:400;color:var(--gold-light);
+  margin-bottom:12px;
+}
+.service-desc{font-size:13px;color:rgba(253,250,245,0.5);line-height:1.8;}
+.service-tag {
+  display:inline-block;margin-top:20px;
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--mint-light);
+  border-bottom:1px solid var(--mint);padding-bottom:2px;
+}
+
+/* ── DOCTORS ── */
+#doctors {
+  padding:120px 40px;
+  max-width:1300px;margin:0 auto;
+}
+/* wrapper */
+section:has(#doctors) {
+  background: linear-gradient(180deg, #0B0C2D 0%, #0D0C37 100%);
+}
+.doctors-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  margin-top:60px;
+}
+.doctor-card {
+  position:relative;overflow:hidden;border-radius:2px;
+  border:1px solid var(--border);
+  transition:all 0.4s;
+  group:hover;
+}
+.doctor-card:hover{border-color:var(--gold);transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(201,168,76,0.1);}
+.doctor-img {
+  width:100%;height:320px;object-fit:cover;display:block;
+  background:linear-gradient(160deg, var(--dark3) 0%, var(--dark2) 100%);
+  position:relative;overflow:hidden;
+}
+.doctor-img-placeholder {
+  width:100%;height:320px;
+  background:linear-gradient(160deg, var(--dark3) 0%, var(--dark2) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;color:rgba(201,168,76,0.25);font-size:48px;
+  position:relative;overflow:hidden;
+}
+.doctor-img-placeholder::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom, transparent 50%, rgba(15,13,10,0.9));
+}
+.doctor-img-placeholder p{
+  font-size:11px;letter-spacing:0.15em;color:rgba(201,168,76,0.3);
+  text-transform:uppercase;position:relative;z-index:1;
+}
+.doctor-info {
+  padding:24px;background:var(--dark3);
+  border-top:1px solid var(--border);
+}
+.doctor-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;color:var(--gold-light);margin-bottom:4px;
+}
+.doctor-role{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);}
+.doctor-bio{font-size:13px;color:rgba(248,247,252,0.45);line-height:1.7;margin-top:12px;}
+
+/* ── PORTFOLIO / BEFORE-AFTER ── */
+#portfolio {
+  padding:120px 40px;
+  background:var(--dark);
+}
+.portfolio-inner{max-width:1300px;margin:0 auto;}
+.portfolio-inner .section-title{color:var(--white);}
+.portfolio-inner .section-label{color:var(--gold-light);}
+
+.filter-bar {
+  display:flex;gap:8px;flex-wrap:wrap;margin:40px 0;
+}
+.filter-btn {
+  padding:8px 20px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  border:1px solid rgba(201,168,76,0.3);color:rgba(201,168,76,0.6);
+  background:none;cursor:pointer;border-radius:2px;transition:all 0.3s;
+  font-family:'DM Sans',sans-serif;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--gold);color:var(--dark);border-color:var(--gold);
+}
+
+.portfolio-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.portfolio-item {
+  position:relative;overflow:hidden;border-radius:2px;
+  aspect-ratio:4/3;cursor:pointer;
+  border:1px solid rgba(201,168,76,0.08);
+  transition:all 0.3s;
+}
+.portfolio-item.hidden{display:none;}
+.portfolio-item:hover{border-color:var(--gold);transform:scale(1.02);}
+
+/* BEFORE-AFTER SLIDER */
+.ba-container {
+  width:100%;height:100%;position:relative;overflow:hidden;
+}
+.ba-after, .ba-before {
+  position:absolute;inset:0;width:100%;height:100%;
+}
+.ba-before {
+  background:linear-gradient(135deg, #1a1714, #252218);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,76,0.2);font-size:36px;
+  flex-direction:column;gap:8px;
+}
+.ba-before p{font-size:10px;letter-spacing:0.2em;color:rgba(201,168,76,0.3);text-transform:uppercase;}
+.ba-after {
+  background:linear-gradient(135deg, #0f1a18, #122420);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(74,139,127,0.3);font-size:36px;
+  flex-direction:column;gap:8px;
+  clip-path:inset(0 50% 0 0);
+  transition:none;
+}
+.ba-after p{font-size:10px;letter-spacing:0.2em;color:rgba(74,139,127,0.4);text-transform:uppercase;}
+.ba-slider {
+  position:absolute;top:0;bottom:0;width:3px;
+  background:var(--gold);left:50%;transform:translateX(-50%);
+  z-index:3;cursor:ew-resize;
+}
+.ba-slider::before {
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px rgba(201,168,76,0.3);
+}
+.ba-handle {
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold);z-index:4;cursor:ew-resize;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--dark);font-size:14px;font-weight:700;
+  box-shadow:0 0 0 3px rgba(201,168,76,0.3), 0 4px 20px rgba(0,0,0,0.4);
+}
+.ba-label {
+  position:absolute;bottom:12px;
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  padding:4px 10px;z-index:5;pointer-events:none;
+}
+.ba-label.before{left:12px;color:rgba(201,168,76,0.7);}
+.ba-label.after{right:12px;color:rgba(74,139,127,0.8);}
+
+.voir-plus-wrap{text-align:center;margin-top:48px;}
+.btn-voir-plus {
+  padding:14px 48px;border:1px solid var(--gold);
+  color:var(--gold);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  background:none;cursor:pointer;border-radius:2px;
+  font-family:'DM Sans',sans-serif;transition:all 0.3s;
+}
+.btn-voir-plus:hover{background:var(--gold);color:var(--dark);}
+
+/* ── INFO / CONTACT ── */
+#contact {
+  padding:120px 40px;
+  max-width:1300px;margin:0 auto;
+}
+section:has(#contact) {
+  background: linear-gradient(180deg, #010101 0%, #0B0C2D 100%);
+}
+.contact-grid {
+  display:grid;grid-template-columns:1.2fr 1fr;gap:80px;
+  margin-top:60px;align-items:start;
+}
+.contact-info-list {
+  display:flex;flex-direction:column;gap:32px;
+}
+.contact-info-item {
+  display:flex;gap:24px;align-items:flex-start;
+  padding-bottom:32px;border-bottom:1px solid var(--border);
+}
+.contact-info-item:last-child{border-bottom:none;padding-bottom:0;}
+.contact-icon {
+  width:48px;height:48px;border-radius:2px;
+  background:rgba(201,168,76,0.08);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex:none;color:var(--gold);
+}
+.contact-label {
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.contact-value {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;color:rgba(248,247,252,0.85);line-height:1.3;
+}
+.contact-value a{color:inherit;text-decoration:none;transition:color 0.3s;}
+.contact-value a:hover{color:var(--gold);}
+
+/* MAP */
+.map-wrap {
+  border-radius:2px;overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+.map-wrap iframe {
+  width:100%;height:400px;border:none;display:block;
+  filter:grayscale(30%) contrast(1.1);
+}
+.social-bar {
+  display:flex;gap:16px;margin-top:32px;
+  padding-top:32px;border-top:1px solid var(--border);
+}
+.social-btn {
+  width:44px;height:44px;border-radius:2px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--text-light);text-decoration:none;
+  transition:all 0.3s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.05);}
+
+/* HOURS */
+.hours-card {
+  background:var(--dark);border-radius:2px;
+  padding:32px;margin-top:32px;
+  border:1px solid var(--border);
+}
+.hours-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--gold-light);margin-bottom:20px;
+}
+.hours-row {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);
+  font-size:13px;
+}
+.hours-row:last-child{border-bottom:none;}
+.hours-day{color:rgba(253,250,245,0.6);}
+.hours-time{color:var(--gold-light);font-weight:500;}
+.hours-open{color:var(--mint);font-size:11px;letter-spacing:0.1em;}
+
+/* CTA SECTION */
+#cta-section {
+  padding:120px 40px;
+  background:var(--dark);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+#cta-section::before {
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+}
+.cta-inner{position:relative;z-index:1;}
+.cta-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,6vw,80px);font-weight:300;color:var(--white);
+  margin-bottom:24px;
+}
+.cta-title em{color:var(--gold-light);font-style:italic;}
+.cta-desc{font-size:16px;color:rgba(253,250,245,0.5);max-width:500px;margin:0 auto 48px;line-height:1.8;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer {
+  background:var(--dark2);
+  padding:60px 40px 32px;
+  border-top:1px solid var(--border);
+}
+.footer-top {
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;
+  margin-bottom:48px;
+}
+.footer-brand{display:flex;flex-direction:column;}
+.footer-logo {
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  text-decoration:none;
+}
+.footer-logo img{height:44px;filter:drop-shadow(0 0 8px rgba(201,168,76,0.3));}
+.footer-logo-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;color:var(--gold-light);
+}
+.footer-logo-text span{
+  display:block;font-size:10px;font-family:'DM Sans',sans-serif;
+  color:rgba(201,168,76,0.5);letter-spacing:0.2em;text-transform:uppercase;
+}
+.footer-tagline{font-size:13px;color:rgba(253,250,245,0.4);line-height:1.8;max-width:260px;}
+.footer-col-title{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-links a{
+  font-size:13px;color:rgba(253,250,245,0.5);text-decoration:none;transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--gold-light);}
+.footer-bottom {
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid rgba(201,168,76,0.08);
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:12px;color:rgba(253,250,245,0.25);}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{
+  font-size:16px;color:rgba(253,250,245,0.3);text-decoration:none;transition:color 0.3s;
+}
+.footer-social a:hover{color:var(--gold);}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position:fixed;bottom:32px;right:32px;z-index:500;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg, #25D366, #128C7E);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;text-decoration:none;
+  box-shadow:0 8px 32px rgba(37,211,102,0.4);
+  animation:waPulse 3s ease infinite;
+  transition:transform 0.3s;
+}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 8px 32px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 8px 48px rgba(37,211,102,0.7), 0 0 0 12px rgba(37,211,102,0.1);}
+}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE NAV */
+.mobile-nav {
+  display:none;
+  position:fixed;top:0;left:0;width:100%;height:100vh;
+  background:rgba(15,13,10,0.98);z-index:990;
+  flex-direction:column;align-items:center;justify-content:center;gap:40px;
+  backdrop-filter:blur(20px);
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a {
+  font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;
+  color:rgba(253,250,245,0.6);text-decoration:none;transition:color 0.3s;
+  letter-spacing:0.05em;
+}
+.mobile-nav a:hover{color:var(--gold-light);}
+.mobile-close{
+  position:absolute;top:24px;right:24px;
+  font-size:28px;color:var(--gold);cursor:pointer;background:none;border:none;
+}
+
+/* TOOTH DECO BIG */
+.tooth-deco {
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-size:200px;color:rgba(201,168,76,0.03);
+  pointer-events:none;line-height:1;
+}
+
+/* ── CLINIC SLIDESHOW ── */
+.clinic-slideshow {
+  width:100%;height:480px;
+  position:relative;overflow:hidden;
+  border-radius:2px;z-index:1;
+  border:1px solid var(--border);
+  box-shadow:0 30px 80px rgba(1,1,1,0.6);
+}
+.slide {
+  position:absolute;inset:0;
+  opacity:0;transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1);
+  pointer-events:none;
+}
+.slide.active{opacity:1;pointer-events:auto;}
+.slide-inner {
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.slide-inner img {
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.05);
+  animation:kenBurns 8s ease-in-out forwards;
+}
+.slide.active .slide-inner img{animation:kenBurns 8s ease-in-out forwards;}
+@keyframes kenBurns{
+  from{transform:scale(1.08) translate(1%,1%);}
+  to{transform:scale(1.0) translate(-1%,-1%);}
+}
+.slide-placeholder {
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  color:rgba(193,143,62,0.35);font-size:64px;
+  animation:kenBurns 8s ease-in-out forwards;
+}
+.slide-placeholder p{font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(193,143,62,0.3);}
+.slide-caption {
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 24px;
+  background:linear-gradient(to top, rgba(1,1,1,0.85) 0%, transparent 100%);
+  font-size:13px;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(193,143,62,0.85);font-family:'DM Sans',sans-serif;font-weight:500;
+  transform:translateY(4px);opacity:0;
+  transition:all 0.6s 0.3s ease;
+}
+.slide.active .slide-caption{transform:none;opacity:1;}
+.slide-prev,.slide-next {
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(11,12,45,0.7);border:1px solid var(--border);
+  color:var(--gold-light);font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;z-index:5;line-height:1;
+  backdrop-filter:blur(8px);
+}
+.slide-prev{left:16px;}
+.slide-next{right:16px;}
+.slide-prev:hover,.slide-next:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+.slide-dots {
+  position:absolute;bottom:60px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:5;
+}
+.dot {
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(193,143,62,0.35);cursor:pointer;
+  transition:all 0.3s;border:1px solid rgba(193,143,62,0.4);
+}
+.dot.active{background:var(--gold);width:24px;border-radius:3px;}
+.slide-counter {
+  position:absolute;top:16px;right:16px;
+  font-size:11px;letter-spacing:0.15em;color:rgba(193,143,62,0.6);
+  background:rgba(1,1,1,0.5);padding:4px 10px;border-radius:20px;
+  backdrop-filter:blur(4px);z-index:5;
+}
+/* Progress bar */
+.slide-progress {
+  position:absolute;bottom:0;left:0;height:2px;
+  background:var(--gold);z-index:6;
+  animation:slideProgress 5s linear infinite;
+}
+@keyframes slideProgress{from{width:0;}to{width:100%;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .doctors-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  #about{grid-template-columns:1fr;gap:60px;padding:80px 32px;}
+  .contact-grid{grid-template-columns:1fr;gap:48px;}
+  .about-stats{grid-template-columns:repeat(4,1fr);}
+  nav{padding:14px 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:700px){
+  nav.scrolled{padding:10px 20px;}
+  #hero{padding:100px 24px 80px;}
+  #services,#portfolio,#cta-section{padding:80px 24px;}
+  .doctors-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:1fr;}
+  .about-stats{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .hero-btns{flex-direction:column;align-items:center;}
+  footer{padding:40px 24px 24px;}
+  #contact{padding:80px 24px;}
+  #doctors{padding:80px 24px;}
+  .contact-grid{gap:40px;}
+}
+@media(max-width:480px){
+  .portfolio-grid{grid-template-columns:1fr;}
+  .nav-logo-text{font-size:18px;}
+  .nav-cta{display:none;}
+  .about-stats{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- FLOATING TEETH -->
+<div class="tooth-float" style="left:5%;animation-duration:18s;animation-delay:0s;">🦷</div>
+<div class="tooth-float" style="left:20%;animation-duration:24s;animation-delay:4s;font-size:50px;">🦷</div>
+<div class="tooth-float" style="left:40%;animation-duration:20s;animation-delay:8s;">🦷</div>
+<div class="tooth-float" style="left:60%;animation-duration:22s;animation-delay:2s;font-size:60px;">🦷</div>
+<div class="tooth-float" style="left:80%;animation-duration:16s;animation-delay:6s;">🦷</div>
+<div class="tooth-float" style="left:90%;animation-duration:26s;animation-delay:10s;font-size:45px;">🦷</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">La Clinique</a>
+  <a href="#services" onclick="closeMobileNav()">Soins</a>
+  <a href="#doctors" onclick="closeMobileNav()">Équipe</a>
+  <a href="#portfolio" onclick="closeMobileNav()">Réalisations</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <img src="https://res.cloudinary.com/dbh0mkfhe/image/upload/v1776884054/Screenshot_20260422_195213_Lite_ewiotk.jpg"
+         alt="Smile Makers Logo"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div style="display:none;width:44px;height:44px;background:rgba(201,168,76,0.15);border-radius:50%;align-items:center;justify-content:center;font-size:22px;color:var(--gold);">🦷</div>
+    <div class="nav-logo-text">
+      Smile Makers
+      <span>Clinique Dentaire</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">La Clinique</a></li>
+    <li><a href="#services">Soins</a></li>
+    <li><a href="#doctors">Équipe</a></li>
+    <li><a href="#portfolio">Réalisations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a class="btn-nav-call" href="tel:0550323234">📞 Appeler</a>
+    <a class="btn-nav-wa" href="https://wa.me/213550323234" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <div class="hamburger" onclick="openMobileNav()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🦷 Ouvert 7j/7 · Soins d'excellence</div>
+    <h1 class="hero-title">
+      Bienvenue chez<br>
+      <em>Smile Makers</em>
+    </h1>
+    <p class="hero-subtitle">Votre sourire mérite le meilleur</p>
+    <p class="hero-desc">Notre clinique vous accueille dans un cadre moderne, avec des soins de qualité et une équipe à votre écoute. Service professionnel et rapide.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="tel:0550323234">
+        📞 Prendre rendez-vous
+      </a>
+      <a class="btn-secondary" href="https://wa.me/213550323234" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Message WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES TICKER -->
+<div class="services-band">
+  <div class="services-ticker" id="ticker">
+    <span>Blanchiment Dentaire</span>
+    <span>Facettes & Hollywood Smile</span>
+    <span>Soins & Esthétique</span>
+    <span>Urgences Dentaires</span>
+    <span>Ouvert 7j/7</span>
+    <span>Prothèses Dentaires</span>
+    <span>Orthodontie</span>
+    <span>Implants Dentaires</span>
+    <span>Blanchiment Dentaire</span>
+    <span>Facettes & Hollywood Smile</span>
+    <span>Soins & Esthétique</span>
+    <span>Urgences Dentaires</span>
+    <span>Ouvert 7j/7</span>
+    <span>Prothèses Dentaires</span>
+    <span>Orthodontie</span>
+    <span>Implants Dentaires</span>
+  </div>
+</div>
+
+<!-- ABOUT / CLINIC IMAGE -->
+<section>
+  <div id="about">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame"></div>
+      <div class="about-img-frame2"></div>
+      <!-- CLINIC SLIDESHOW -->
+      <div class="clinic-slideshow" id="clinicSlideshow">
+        <div class="slide active">
+          <div class="slide-inner" style="background:linear-gradient(135deg,#0D0C37 0%,#1a1a4a 40%,#0B0C2D 100%);">
+            <div class="slide-placeholder">🏥<p>Salle de soins principale</p></div>
+          </div>
+          <div class="slide-caption">Salle de Soins Principale</div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner" style="background:linear-gradient(135deg,#010101 0%,#0D0C37 60%,#1a1060 100%);">
+            <div class="slide-placeholder">🦷<p>Équipements modernes</p></div>
+          </div>
+          <div class="slide-caption">Équipements Dernière Génération</div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner" style="background:linear-gradient(135deg,#0B0C2D 0%,#010101 50%,#0D0C37 100%);">
+            <div class="slide-placeholder">✨<p>Espace d'accueil</p></div>
+          </div>
+          <div class="slide-caption">Espace d'Accueil Premium</div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner" style="background:linear-gradient(135deg,#1a0a40 0%,#0B0C2D 60%,#010101 100%);">
+            <div class="slide-placeholder">💎<p>Cabinet esthétique</p></div>
+          </div>
+          <div class="slide-caption">Cabinet Esthétique & Hollywood Smile</div>
+        </div>
+        <!-- Nav arrows -->
+        <button class="slide-prev" onclick="slideMove(-1)">‹</button>
+        <button class="slide-next" onclick="slideMove(1)">›</button>
+        <!-- Dots -->
+        <div class="slide-dots" id="slideDots"></div>
+        <!-- Counter -->
+        <div class="slide-counter"><span id="slideNum">1</span> / <span id="slideTotal">4</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="section-label">Notre Clinique</div>
+      <h2 class="section-title">Un cadre d'excellence<br>pour <em style="font-style:italic;color:var(--gold)">votre sourire</em></h2>
+      <p style="font-size:15px;line-height:1.9;color:rgba(248,247,252,0.5);margin-bottom:32px;">
+        Chez Smile Makers, nous combinons technologie de pointe et approche humaine pour vous offrir des soins dentaires qui dépassent vos attentes. Votre confort et votre confiance sont notre priorité.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-number">500<span style="font-size:28px;color:var(--mint)">+</span></div>
+          <div class="stat-label">Patients Satisfaits</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Jours / Semaine</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10<span style="font-size:28px;color:var(--mint)">+</span></div>
+          <div class="stat-label">Années d'Expérience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100<span style="font-size:28px;color:var(--mint)">%</span></div>
+          <div class="stat-label">Satisfaction Client</div>
+        </div>
+      </div>
+      <div class="about-features" style="margin-top:40px;">
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div>
+            <div class="feature-title">Urgences Dentaires</div>
+            <div class="feature-desc">Disponibles 7j/7 pour toutes vos urgences. Service rapide et efficace.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✨</div>
+          <div>
+            <div class="feature-title">Esthétique & Hollywood Smile</div>
+            <div class="feature-desc">Facettes, blanchiment et transformations complètes du sourire.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🛡️</div>
+          <div>
+            <div class="feature-title">Équipements Modernes</div>
+            <div class="feature-desc">Technologies de dernière génération pour des soins précis et sans douleur.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-label reveal">Nos Spécialités</div>
+    <h2 class="section-title reveal" style="color:var(--white)">
+      Des soins pensés<br>pour chaque <em style="color:var(--gold-light);font-style:italic">patient</em>
+    </h2>
+    <div class="services-grid reveal" style="transition-delay:0.2s">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <span class="service-icon-big">🤍</span>
+        <div class="service-name">Blanchiment Dentaire</div>
+        <p class="service-desc">Retrouvez un sourire éclatant grâce à nos techniques de blanchiment professionnelles, adaptées à votre type de dents.</p>
+        <span class="service-tag">Esthétique</span>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <span class="service-icon-big">💎</span>
+        <div class="service-name">Facettes & Hollywood Smile</div>
+        <p class="service-desc">Transformez votre sourire avec nos facettes en céramique ultra-fines pour un résultat naturel et lumineux.</p>
+        <span class="service-tag">Premium</span>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <span class="service-icon-big">🦷</span>
+        <div class="service-name">Soins & Esthétique</div>
+        <p class="service-desc">De la prévention aux soins complexes, notre équipe prend en charge toute la santé bucco-dentaire de votre famille.</p>
+        <span class="service-tag">Complet</span>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <span class="service-icon-big">🚨</span>
+        <div class="service-name">Urgences Dentaires</div>
+        <p class="service-desc">Douleurs intenses, dent cassée ou abcès ? Nous vous recevons en urgence, 7 jours sur 7, rapidement.</p>
+        <span class="service-tag">24/7</span>
+      </div>
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <span class="service-icon-big">🔩</span>
+        <div class="service-name">Implants Dentaires</div>
+        <p class="service-desc">Solutions permanentes et naturelles pour remplacer vos dents manquantes avec des implants de haute qualité.</p>
+        <span class="service-tag">Chirurgie</span>
+      </div>
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <span class="service-icon-big">😬</span>
+        <div class="service-name">Orthodontie</div>
+        <p class="service-desc">Alignez vos dents discrètement avec nos appareils transparents modernes pour enfants et adultes.</p>
+        <span class="service-tag">Correction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="section-label reveal">Notre Équipe</div>
+  <h2 class="section-title reveal">Des experts passionnés<br>à votre <em style="color:var(--gold);font-style:italic">service</em></h2>
+  <div class="doctors-grid reveal" style="transition-delay:0.15s">
+    <div class="doctor-card">
+      <div class="doctor-img-placeholder">
+        👨‍⚕️
+        <p>Photo Médecin</p>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. [Nom du Médecin]</div>
+        <div class="doctor-role">Chirurgien Dentiste — Fondateur</div>
+        <p class="doctor-bio">Spécialiste en implantologie et chirurgie orale, avec plus de 10 ans d'expérience au service de vos sourires.</p>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-img-placeholder">
+        👩‍⚕️
+        <p>Photo Médecin</p>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. [Nom du Médecin]</div>
+        <div class="doctor-role">Spécialiste en Esthétique Dentaire</div>
+        <p class="doctor-bio">Expert en facettes, blanchiment et Hollywood Smile. Transforme les sourires avec précision et artistique.</p>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-img-placeholder">
+        👩‍⚕️
+        <p>Photo Médecin</p>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. [Nom du Médecin]</div>
+        <div class="doctor-role">Orthodontiste</div>
+        <p class="doctor-bio">Spécialiste de l'alignement dentaire pour enfants et adultes. Approche douce et résultats durables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO BEFORE/AFTER -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="section-label reveal">Nos Réalisations</div>
+    <h2 class="section-title reveal">Avant <span style="color:var(--gold)">→</span> Après<br><em style="font-style:italic;font-size:0.7em;color:rgba(253,250,245,0.4)">Des transformations qui parlent</em></h2>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="blanchiment">Blanchiment</button>
+      <button class="filter-btn" data-filter="facettes">Facettes</button>
+      <button class="filter-btn" data-filter="implants">Implants</button>
+      <button class="filter-btn" data-filter="orthodontie">Orthodontie</button>
+    </div>
+    <div class="portfolio-grid reveal" style="transition-delay:0.2s" id="portfolioGrid">
+      <!-- Items generated by JS -->
+    </div>
+    <div class="voir-plus-wrap reveal" style="transition-delay:0.3s">
+      <button class="btn-voir-plus" id="voirPlusBtn">Voir Plus de Réalisations ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<div id="contact">
+  <div class="section-label reveal">Nous Trouver</div>
+  <h2 class="section-title reveal">Prenez rendez-vous<br><em style="color:var(--gold);font-style:italic">dès aujourd'hui</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info-list reveal">
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Adresse</div>
+          <div class="contact-value">
+            <a href="https://maps.app.goo.gl/39yzsgk375jfKyPz9" target="_blank">
+              Voir sur Google Maps →
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Téléphone</div>
+          <div class="contact-value">
+            <a href="tel:0550323234">0550 32 32 34</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">
+            <a href="https://wa.me/213550323234" target="_blank">Envoyer un message →</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Horaires</div>
+          <div class="contact-value">Ouvert 7j/7 — Toute la semaine</div>
+        </div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-title">Nos Horaires</div>
+        <div class="hours-row">
+          <span class="hours-day">Lundi – Vendredi</span>
+          <span class="hours-time">08:00 – 20:00 <span class="hours-open">● Ouvert</span></span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Samedi</span>
+          <span class="hours-time">09:00 – 18:00 <span class="hours-open">● Ouvert</span></span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Dimanche</span>
+          <span class="hours-time">10:00 – 16:00 <span class="hours-open">● Ouvert</span></span>
+        </div>
+      </div>
+      <div class="social-bar">
+        <a class="social-btn" href="#" title="Facebook" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a class="social-btn" href="#" title="Instagram" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="social-btn" href="#" title="TikTok" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+        <a class="social-btn" href="https://wa.me/213550323234" title="WhatsApp" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.0!2d1.3!3d36.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fae6c8f0af5b3%3A0x8d1de4f84f84b0f8!2sSmile%20Makers!5e0!3m2!1sfr!2sdz!4v1"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn-primary" href="tel:0550323234" style="flex:1;justify-content:center;">
+          📞 0550 32 32 34
+        </a>
+        <a class="btn-secondary" href="https://wa.me/213550323234" target="_blank" style="flex:1;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center;margin-bottom:24px;">Votre Sourire Commence Ici</div>
+    <h2 class="cta-title">Prêt à transformer<br>votre <em>sourire</em> ?</h2>
+    <p class="cta-desc">Prenez rendez-vous dès aujourd'hui. Notre équipe est disponible 7j/7 pour vous accompagner.</p>
+    <div class="cta-btns">
+      <a class="btn-primary" href="tel:0550323234" style="font-size:15px;padding:18px 48px;">
+        📞 Appeler Maintenant
+      </a>
+      <a class="btn-secondary" href="https://wa.me/213550323234" target="_blank" style="font-size:15px;padding:18px 48px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#">
+        <img src="https://res.cloudinary.com/dbh0mkfhe/image/upload/v1776884054/Screenshot_20260422_195213_Lite_ewiotk.jpg"
+             alt="Smile Makers"
+             onerror="this.style.display='none'">
+        <div class="footer-logo-text">
+          Smile Makers
+          <span>Clinique Dentaire</span>
+        </div>
+      </a>
+      <p class="footer-tagline">Votre sourire commence ici. Une équipe dédiée à votre bien-être dentaire, 7 jours sur 7.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">La Clinique</a></li>
+        <li><a href="#services">Nos Soins</a></li>
+        <li><a href="#doctors">Notre Équipe</a></li>
+        <li><a href="#portfolio">Réalisations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nos Soins</div>
+      <ul class="footer-links">
+        <li><a href="#services">Blanchiment Dentaire</a></li>
+        <li><a href="#services">Facettes & Hollywood Smile</a></li>
+        <li><a href="#services">Soins & Esthétique</a></li>
+        <li><a href="#services">Urgences Dentaires</a></li>
+        <li><a href="#services">Implants Dentaires</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Smile Makers · Clinique Dentaire · Tous droits réservés</div>
+    <div class="footer-social">
+      <a href="#" target="_blank" title="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" target="_blank" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://wa.me/213550323234" target="_blank" title="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/213550323234" target="_blank" title="Contactez-nous sur WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animateRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animateRing);
+}animateRing();
+document.querySelectorAll('a,button,.service-card,.doctor-card,.portfolio-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='6px';cursor.style.height='6px';
+    ring.style.width='60px';ring.style.height='60px';
+    ring.style.opacity='0.4';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px';cursor.style.height='12px';
+    ring.style.width='40px';ring.style.height='40px';
+    ring.style.opacity='0.6';
+  });
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+});
+
+// ── MOBILE NAV ──
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');document.body.style.overflow='hidden';}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.body.style.overflow='';}
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── CLINIC SLIDESHOW ──
+(function(){
+  const slides = document.querySelectorAll('#clinicSlideshow .slide');
+  const dotsContainer = document.getElementById('slideDots');
+  const numEl = document.getElementById('slideNum');
+  const totalEl = document.getElementById('slideTotal');
+  let current = 0, timer, progressBar;
+  totalEl.textContent = slides.length;
+
+  // Build dots
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = ()=>goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  // Progress bar
+  progressBar = document.createElement('div');
+  progressBar.className = 'slide-progress';
+  document.getElementById('clinicSlideshow').appendChild(progressBar);
+
+  function goTo(idx){
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    numEl.textContent = current + 1;
+    // restart progress
+    progressBar.style.animation='none';
+    void progressBar.offsetWidth;
+    progressBar.style.animation='slideProgress 5s linear infinite';
+    clearTimeout(timer);
+    timer = setTimeout(()=>goTo(current+1), 5000);
+  }
+
+  window.slideMove = function(dir){ goTo(current+dir); };
+  timer = setTimeout(()=>goTo(1), 5000);
+
+  // Touch swipe
+  let startX=0;
+  const ss = document.getElementById('clinicSlideshow');
+  ss.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+  ss.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>40) goTo(current+(dx<0?1:-1));
+  });
+})();
+
+const portfolioData = [
+  {cat:'blanchiment',emoji:'✨',before:'Avant blanchiment',after:'Après blanchiment'},
+  {cat:'facettes',emoji:'💎',before:'Avant facettes',after:'Hollywood Smile'},
+  {cat:'implants',emoji:'🔩',before:'Dent manquante',after:'Implant posé'},
+  {cat:'orthodontie',emoji:'😬',before:'Dents désalignées',after:'Alignement parfait'},
+  {cat:'blanchiment',emoji:'🤍',before:'Dents jaunies',after:'Éclat naturel'},
+  {cat:'facettes',emoji:'⭐',before:'Dents abîmées',after:'Sourire parfait'},
+  {cat:'implants',emoji:'🦷',before:'Espace vide',after:'Prothèse fixe'},
+  {cat:'orthodontie',emoji:'🎯',before:'Chevauchement',after:'Correction totale'},
+  {cat:'blanchiment',emoji:'💫',before:'Taches profondes',after:'Blancheur intense'},
+];
+const grid=document.getElementById('portfolioGrid');
+let showAll=false;
+function renderPortfolio(filter='all'){
+  grid.innerHTML='';
+  const items=filter==='all'?portfolioData:portfolioData.filter(d=>d.cat===filter);
+  const toShow=showAll?items:items.slice(0,6);
+  toShow.forEach((d,i)=>{
+    const div=document.createElement('div');
+    div.className='portfolio-item';
+    div.innerHTML=`
+      <div class="ba-container" data-dragging="false">
+        <div class="ba-before"><div style="font-size:40px">${d.emoji}</div><p>${d.before}</p></div>
+        <div class="ba-after" id="ba-after-${i}"><div style="font-size:40px;position:relative;z-index:1">${d.emoji}</div><p style="position:relative;z-index:1">${d.after}</p></div>
+        <div class="ba-slider" id="ba-slider-${i}"></div>
+        <div class="ba-handle" id="ba-handle-${i}">⟷</div>
+        <span class="ba-label before">AVANT</span>
+        <span class="ba-label after">APRÈS</span>
+      </div>`;
+    grid.appendChild(div);
+    setTimeout(()=>initBA(div.querySelector('.ba-container'),i),50);
+  });
+  // voir plus
+  const remaining=(filter==='all'?portfolioData:portfolioData.filter(d=>d.cat===filter)).length;
+  document.getElementById('voirPlusBtn').style.display=(remaining>6&&!showAll)?'inline-block':'none';
+}
+function initBA(container,i){
+  const afterEl=container.querySelector('.ba-after');
+  const sliderEl=container.querySelector('.ba-slider');
+  const handleEl=container.querySelector('.ba-handle');
+  let pos=50,dragging=false;
+  function setPos(p){
+    pos=Math.max(5,Math.min(95,p));
+    afterEl.style.clipPath=`inset(0 ${100-pos}% 0 0)`;
+    sliderEl.style.left=pos+'%';
+    handleEl.style.left=pos+'%';
+  }
+  setPos(50);
+  function getX(e){return e.touches?e.touches[0].clientX:e.clientX;}
+  function startDrag(e){dragging=true;e.preventDefault();}
+  function moveDrag(e){
+    if(!dragging)return;
+    const r=container.getBoundingClientRect();
+    setPos(((getX(e)-r.left)/r.width)*100);
+  }
+  function endDrag(){dragging=false;}
+  handleEl.addEventListener('mousedown',startDrag);
+  handleEl.addEventListener('touchstart',startDrag,{passive:false});
+  document.addEventListener('mousemove',moveDrag);
+  document.addEventListener('touchmove',moveDrag,{passive:false});
+  document.addEventListener('mouseup',endDrag);
+  document.addEventListener('touchend',endDrag);
+  // auto demo
+  let dir=1,autoPos=50;
+  function autoDemo(){
+    if(dragging)return;
+    autoPos+=dir*0.4;
+    if(autoPos>80){dir=-1;}
+    if(autoPos<20){dir=1;}
+    setPos(autoPos);
+  }
+  setInterval(autoDemo,30);
+}
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    showAll=false;
+    renderPortfolio(this.dataset.filter);
+  });
+});
+document.getElementById('voirPlusBtn').addEventListener('click',()=>{
+  showAll=true;
+  const active=document.querySelector('.filter-btn.active').dataset.filter;
+  renderPortfolio(active);
+});
+renderPortfolio();
+</script>
+</body>
+</html>
